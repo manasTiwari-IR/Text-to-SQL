@@ -1,0 +1,6 @@
+test.ipynb
+/.env
+/node_modules
+/.vscode
+/__pycache__
+server.js
