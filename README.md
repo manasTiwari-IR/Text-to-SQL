@@ -23,3 +23,8 @@ A simple app that converts natural language prompts into SQL queries.
 6. If using the HTTP server, open your browser and navigate to:
    - `http://localhost:5500/index.html`
 
+## How it Works
+1. User enters a natural language query in the textarea.
+2. On clicking "Generate SQL", the frontend sends the query to the FastAPI backend.
+3. The backend processes the query using a language model and returns the generated SQL or an error message.
+4. The frontend displays the generated SQL or error message to the user.

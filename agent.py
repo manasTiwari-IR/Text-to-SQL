@@ -191,14 +191,14 @@ def validator_node(state: SQLState) -> SQLState:
 
     return {**state, "error": None}
 
-
+# function to determine next step based on LLM output
 def llm_route_condition(state: SQLState) -> str:
     if state.get("generated_sql") == REFUSAL_RESPONSE:
         state["error"] = "Cannot assist with the request"
         return "end"
     return "validate"
 
-
+# function to determine next step based on validation result
 def retry_condition(state: SQLState) -> str:
     if state.get("error") and state["retry_count"] < MAX_RETRIES:
         return "retry"
