@@ -248,8 +248,8 @@ class SQLResponse(BaseModel):
     error:   Optional[str] = None
 
 # API endpoint
-@app.post("/generate-sql", response_model=SQLResponse)
-async def generate_sql(body: PromptRequest):
+@app.post("/generate-sql", response_model=SQLResponse) 
+def generate_sql(body: PromptRequest):
     prompt = body.prompt.strip()
     if not prompt:
         raise HTTPException(status_code=400, detail="Prompt is required.")
