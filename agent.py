@@ -272,9 +272,5 @@ def generate_sql(body: PromptRequest):
     return SQLResponse(success=final_state["generated_sql"], error=None)
 
 
-# @app.get("/health")
-# def health():
-#     return {"status": "ok"}
-
 if __name__ == "__main__":
     uvicorn.run("agent:app", host="0.0.0.0", port=8000, reload=True)
